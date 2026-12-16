@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tostadora Cardamomo — Café de especialidad y panadería (sitio demo de WebNova)</title>
+<meta name="description" content="Sitio de demostración creado por WebNova. Empresa, productos y precios ficticios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4532a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f4efe6' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. VARIABLES (cambiá colores y tipografías acá) ===== */
+:root{
+  --paper:#f4efe6; --paper2:#ebe4d6; --ink:#1c1a17; --muted:#6d655a;
+  --accent:#b4532a; --line:#d9d0c1; --dark:#1f1b17;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --max:1120px;
+}
+/* ===== 2. BASE ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+.lead{color:var(--muted);max-width:560px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);text-decoration:none;padding:13px 24px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:.25s}
+.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+/* ===== 3. AVISO DEMO + CABECERA ===== */
+.demo{background:var(--dark);color:#d8cfc0;font-size:13px;text-align:center;padding:8px 14px}
+.demo a{color:#fff;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px var(--serif)}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--accent);transition:width .3s}
+nav a:hover,nav a.on{color:var(--ink)}nav a:hover::after,nav a.on::after{width:100%}
+.menu{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;padding:0}
+.menu span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+/* ===== 4. HERO ===== */
+.hero{padding:56px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.025em}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p.lead{font-size:18px;max-width:480px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:flex;gap:34px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts b{display:block;font:400 26px var(--serif)}
+.facts span{font-size:13px;color:var(--muted)}
+.hero-art{border-radius:200px 200px 16px 16px;overflow:hidden;background:var(--accent);aspect-ratio:4/5;position:relative}
+.hero-art svg{width:100%;height:100%}
+.tag{position:absolute;left:18px;bottom:16px;font-size:11px;color:rgba(255,255,255,.8);letter-spacing:.08em;text-transform:uppercase}
+/* ===== 5. CATÁLOGO ===== */
+#catalogo{background:var(--paper2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 14px var(--sans);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search{margin-left:auto;position:relative}
+.search input{font:400 15px var(--sans);padding:10px 16px 10px 40px;border:1px solid var(--line);background:var(--paper);border-radius:99px;width:240px;color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px}
+.item{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.item .pic{aspect-ratio:1;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.item .pic svg{width:100%;height:100%;transition:transform .5s}
+.item:hover .pic svg{transform:scale(1.06)}
+.item h3{font-size:21px}
+.item p{margin:4px 0 12px;color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.price{font:600 17px var(--sans)}
+.empty{grid-column:1/-1;color:var(--muted);padding:30px 0}
+/* ===== 6. DESTACADOS ===== */
+#ofertas{background:var(--dark);color:var(--paper)}
+#ofertas .lead{color:#b9ae9c}
+.offers{margin-top:40px;border-top:1px solid #3a342d}
+.offer{display:grid;grid-template-columns:90px 1fr auto auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #3a342d;transition:padding .3s}
+.offer:hover{padding-left:12px}
+.offer .n{font:400 14px var(--serif);color:#8c8172}
+.offer h3{font-size:clamp(22px,3vw,32px)}
+.offer p{margin:4px 0 0;color:#b9ae9c;font-size:14px}
+.offer .old{color:#8c8172;text-decoration:line-through;font-size:14px;display:block;text-align:right}
+.offer .now{font:400 28px var(--serif)}
+.offer .btn{background:transparent;color:var(--paper);border-color:#6b6256}
+.offer .btn:hover{background:var(--accent);border-color:var(--accent)}
+/* ===== 7. GALERÍA ===== */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px;margin-top:36px}
+.gal button{border:0;padding:0;border-radius:6px;overflow:hidden;cursor:zoom-in;position:relative;background:none}
+.gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal button:nth-child(4){grid-row:span 2}
+.gal button:nth-child(5){grid-column:span 2}
+.gal svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal button:hover svg{transform:scale(1.05)}
+.gal span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;opacity:0;transition:.3s;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.gal button:hover span{opacity:1}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,760px);width:100%}
+dialog::backdrop{background:rgba(20,17,14,.85)}
+dialog .box{background:var(--paper);border-radius:10px;overflow:hidden}
+dialog svg{width:100%;aspect-ratio:4/3;height:auto}
+dialog .cap{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px}
+/* ===== 8. NOSOTROS ===== */
+#nosotros{background:var(--paper2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about p{color:var(--muted)}
+.vals{list-style:none;padding:0;margin:26px 0 0}
+.vals li{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.vals li b{font:400 15px var(--serif);color:var(--accent);min-width:28px}
+.vals h3{font:600 16px var(--sans);margin-bottom:2px}
+.vals p{margin:0;font-size:14px}
+.about .pic{border-radius:16px 16px 200px 16px;overflow:hidden;aspect-ratio:4/5;background:#7d8466}
+.about .pic svg{width:100%;height:100%}
+/* ===== 9. OPINIONES ===== */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+blockquote{margin:0;border-left:2px solid var(--accent);padding-left:22px}
+blockquote p{font:400 20px/1.4 var(--serif);margin:0 0 16px}
+blockquote footer{font-size:13px;color:var(--muted)}
+blockquote footer b{display:block;color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:30px}
+/* ===== 10. UBICACIÓN ===== */
+#ubicacion{background:var(--paper2)}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.map{border-radius:10px;overflow:hidden;background:#e1d9c8;min-height:320px;position:relative}
+.map svg{width:100%;height:100%;position:absolute;inset:0}
+.map small{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--muted)}
+.state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:6px 0 18px}
+.state i{width:9px;height:9px;border-radius:50%;background:#8a8a8a}
+.state.open i{background:#3f8f4f;box-shadow:0 0 0 4px rgba(63,143,79,.2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--muted)}
+tr.today td{color:var(--ink);font-weight:600}
+.addr{margin:22px 0}
+form{display:grid;gap:12px;max-width:460px;margin-top:20px}
+input,textarea{font:400 15px var(--sans);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+/* ===== 11. PIE + WHATSAPP ===== */
+footer.main{background:var(--dark);color:#b9ae9c;padding:64px 0 28px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #3a342d}
+footer.main h4{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+footer.main ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.main a{text-decoration:none}footer.main a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25a35a;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.25s;animation:ring 3s 2s infinite}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px}
+@keyframes ring{0%,85%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(37,163,90,.5)}95%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 16px rgba(37,163,90,0)}}
+/* ===== 12. RESPONSIVE ===== */
+@media(max-width:900px){
+  section{padding:64px 0}
+  .menu{display:block}
+  nav{position:absolute;left:0;right:0;top:68px;background:var(--paper);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .4s}
+  nav.open{max-height:360px}
+  nav ul{flex-direction:column;gap:0;padding:8px 22px 18px}
+  nav li a{display:block;padding:12px 0;font-size:17px}
+  .bar>.btn{display:none}
+  .hero .wrap,.about,.loc{grid-template-columns:1fr;gap:36px}
+  .hero-art{max-width:420px}
+  .search{margin-left:0;width:100%}.search input{width:100%}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .gal button:nth-child(n){grid-column:auto;grid-row:auto}.gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .quotes{grid-template-columns:1fr;gap:30px}
+  .offer{grid-template-columns:1fr auto;gap:10px 16px}.offer .n{display:none}.offer .btn{grid-column:1/-1;justify-self:start}
+  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo">Sitio de demostración creado por <a href="#contacto-webnova" data-wa="Hola WebNova, vi la demo y quiero una página para mi negocio.">WebNova</a>. La empresa, los productos, los precios y las opiniones son ficticios.</div>
+
+<!-- ===== CABECERA ===== -->
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="Tostadora Cardamomo, inicio">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b4532a"/><circle cx="16" cy="16" r="7" fill="none" stroke="#f4efe6" stroke-width="3"/></svg>
+      Cardamomo
+    </a>
+    <nav id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#ofertas">Destacados</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#ubicacion">Visitanos</a></li>
+      </ul>
+    </nav>
+    <a class="btn sm" data-wa="Hola, quiero hacer un pedido." href="#">Pedir por WhatsApp</a>
+    <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Tostadores de café desde 2016 (ficticio)</p>
+      <h1 class="rv">El café de la semana, <em>tostado esta semana.</em></h1>
+      <p class="lead rv">Tostamos en lotes chicos, horneamos todas las mañanas y enviamos a todo el país. Elegí tu café en grano, sumá pan recién hecho y retiralo en el local.</p>
+      <div class="cta rv">
+        <a class="btn" href="#catalogo">Ver catálogo</a>
+        <a class="btn ghost" data-wa="Hola, quiero hacer un pedido." href="#">Escribinos</a>
+      </div>
+      <div class="facts rv">
+        <div><b>6 orígenes</b><span>en rotación</span></div>
+        <div><b>Tueste semanal</b><span>todos los martes</span></div>
+        <div><b>Envíos</b><span>a todo el país</span></div>
+      </div>
+    </div>
+    <div class="hero-art rv" aria-hidden="true">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="500" fill="#b4532a"/>
+        <circle cx="200" cy="230" r="150" fill="#c9683c"/>
+        <rect x="120" y="150" width="160" height="200" rx="14" fill="#1f1b17"/>
+        <rect x="120" y="150" width="160" height="46" rx="14" fill="#2c2620"/>
+        <rect x="146" y="226" width="108" height="64" rx="4" fill="#f4efe6"/>
+        <text x="200" y="256" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#1f1b17">Cardamomo</text>
+        <text x="200" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6d655a" letter-spacing="2">LOTE 14 · MUESTRA</text>
+        <ellipse cx="90" cy="420" rx="26" ry="16" transform="rotate(-24 90 420)" fill="#3a2a20"/>
+        <ellipse cx="320" cy="400" rx="26" ry="16" transform="rotate(30 320 400)" fill="#3a2a20"/>
+        <ellipse cx="270" cy="440" rx="22" ry="14" transform="rotate(-10 270 440)" fill="#4a3426"/>
+      </svg>
+      <span class="tag">Ilustración de demostración</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÁLOGO ===== -->
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="eyebrow">Catálogo</p><h2>Lo que hay en el mostrador</h2></div>
+      <p class="lead" style="margin:0">Precios y productos de ejemplo. Tocá “Consultar” para armar el pedido por WhatsApp.</p>
+    </div>
+    <div class="tools rv">
+      <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+      <label class="search">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+      </label>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===== DESTACADOS ===== -->
+<section id="ofertas">
+  <div class="wrap">
+    <p class="eyebrow">Ofertas y destacados</p>
+    <h2 class="rv">Esta semana en Cardamomo</h2>
+    <p class="lead rv">Tres propuestas de ejemplo para mostrar cómo se ve una sección de promociones.</p>
+    <div class="offers" id="offers"></div>
+  </div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section id="galeria">
+  <div class="wrap">
+    <p class="eyebrow">Galería</p>
+    <h2 class="rv">Un vistazo al local</h2>
+    <p class="lead rv">Imágenes ilustradas de demostración. En una web real acá van las fotos de tu negocio.</p>
+    <div class="gal rv" id="gal"></div>
+  </div>
+</section>
+<dialog id="lb"><div class="box"><div id="lbart"></div><div class="cap"><span id="lbcap"></span><button class="btn sm ghost" id="lbx">Cerrar</button></div></div></dialog>
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Sobre nosotros</p>
+      <h2 class="rv">Un tostadero de barrio con ideas claras</h2>
+      <p class="rv" style="margin-top:18px">Cardamomo es una empresa inventada para esta demostración. Imaginamos un local chico donde se tuesta, se hornea y se conversa. Lo importante es cómo una web puede contar esa historia con orden y personalidad.</p>
+      <ul class="vals rv">
+        <li><b>01</b><div><h3>Compra directa</h3><p>Trabajamos con productores pequeños y contamos de dónde viene cada lote.</p></div></li>
+        <li><b>02</b><div><h3>Lotes chicos</h3><p>Tostamos poco y seguido, para que el café llegue fresco.</p></div></li>
+        <li><b>03</b><div><h3>Atención cercana</h3><p>Te ayudamos a elegir según cómo preparás el café en casa.</p></div></li>
+      </ul>
+    </div>
+    <div class="pic rv" aria-hidden="true">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#7d8466"/><rect x="0" y="330" width="400" height="170" fill="#5f6650"/><rect x="60" y="90" width="110" height="150" rx="6" fill="#f4efe6" opacity=".9"/><rect x="230" y="120" width="110" height="120" rx="6" fill="#f4efe6" opacity=".6"/><circle cx="200" cy="320" r="70" fill="#1f1b17"/><rect x="150" y="300" width="100" height="14" fill="#b4532a"/><rect x="90" y="400" width="220" height="10" rx="5" fill="#f4efe6" opacity=".5"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPINIONES ===== -->
+<section id="opiniones">
+  <div class="wrap">
+    <p class="eyebrow">Opiniones</p>
+    <h2 class="rv">Lo que dirían los clientes</h2>
+    <div class="quotes">
+      <blockquote class="rv"><p>“El café llega con la fecha de tueste y se nota la diferencia en la taza.”</p><footer><b>Cliente de ejemplo 1</b>Opinión de muestra, no es real</footer></blockquote>
+      <blockquote class="rv"><p>“Pedí por WhatsApp y a la hora lo tenía listo para retirar. Todo muy simple.”</p><footer><b>Cliente de ejemplo 2</b>Opinión de muestra, no es real</footer></blockquote>
+      <blockquote class="rv"><p>“Me asesoraron para elegir un café para mi cafetera. Volví por más.”</p><footer><b>Cliente de ejemplo 3</b>Opinión de muestra, no es real</footer></blockquote>
+    </div>
+    <p class="note">Estas opiniones son textos de ejemplo escritos para la demostración y no pertenecen a clientes reales.</p>
+  </div>
+</section>
+
+<!-- ===== UBICACIÓN Y HORARIOS ===== -->
+<section id="ubicacion">
+  <div class="wrap">
+    <p class="eyebrow">Visitanos</p>
+    <h2 class="rv">Ubicación y horarios</h2>
+    <div class="loc">
+      <div class="map rv" aria-label="Mapa ilustrativo">
+        <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="360" fill="#e1d9c8"/>
+          <g stroke="#f4efe6" stroke-width="14"><path d="M0 90H500M0 230H500M120 0V360M330 0V360"/></g>
+          <g stroke="#f4efe6" stroke-width="6"><path d="M0 160H500M220 0V360M420 0V360"/></g>
+          <rect x="140" y="104" width="64" height="40" fill="#cfc5b0"/><rect x="236" y="244" width="80" height="44" fill="#cfc5b0"/><rect x="350" y="30" width="56" height="44" fill="#a9b59b"/>
+          <path d="M275 160c0-22 30-22 30 0 0 14-15 30-15 30s-15-16-15-30z" transform="translate(-10 -50) scale(1.4)" fill="#b4532a"/>
+          <circle cx="290" cy="133" r="9" fill="#f4efe6"/>
+        </svg>
+        <small>Mapa ilustrativo, sin ubicación real</small>
+      </div>
+      <div class="rv">
+        <div class="state" id="state"><i></i><span></span></div>
+        <table id="hours"></table>
+        <p class="addr"><b>Av. Ejemplo 1234</b><br>Ciudad de Muestra, Argentina<br>Dirección ficticia</p>
+        <a class="btn" data-wa="Hola, quiero saber cómo llegar al local." href="#">Consultar por WhatsApp</a>
+        <form id="form">
+          <input name="n" placeholder="Tu nombre" aria-label="Tu nombre" required>
+          <textarea name="m" rows="3" placeholder="¿Qué querés consultar?" aria-label="Mensaje" required></textarea>
+          <button class="btn ghost" type="submit">Enviar consulta por WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer class="main" id="contacto-webnova">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h4>Cardamomo</h4>
+        <p style="max-width:330px;margin:0">Café de especialidad y panadería. Empresa ficticia creada como ejemplo de sitio web profesional.</p>
+      </div>
+      <div><h4>Navegación</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#ofertas">Destacados</a></li><li><a href="#galeria">Galería</a></li><li><a href="#ubicacion">Ubicación</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li>hola@ejemplo.com</li><li>+54 9 00 0000-0000</li><li><a data-wa="Hola WebNova, vi la demo y quiero una página para mi negocio." href="#">¿Querés una web así? Hablá con WebNova</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© <span id="yr"></span> Cardamomo (demo). Todos los datos son ficticios.</span><span>Diseño y desarrollo: <b style="color:#fff">WebNova</b></span></div>
+  </div>
+</footer>
+
+<a class="wa" id="waf" data-wa="Hola, quiero hacer una consulta." href="#" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.500l1.700-5A8.500 8.500 0 1 1 21 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1.200-1.700-2.200-1-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2.200z" fill="#fff" stroke="none"/></svg>
+</a>
+
+<script>
+/* ===== CONFIGURACIÓN (editá estos datos) ===== */
+var CONFIG = {
+  whatsapp: "5490000000000",           // número del negocio, con código de país y sin signos
+  negocio: "Tostadora Cardamomo",
+  horarios: [                          // Domingo a sábado (orden de JavaScript)
+    {d:"Domingo", t:"9:00 a 14:00", a:9,  c:14},
+    {d:"Lunes",   t:"8:00 a 20:00", a:8,  c:20},
+    {d:"Martes",  t:"8:00 a 20:00", a:8,  c:20},
+    {d:"Miércoles",t:"8:00 a 20:00",a:8,  c:20},
+    {d:"Jueves",  t:"8:00 a 20:00", a:8,  c:20},
+    {d:"Viernes", t:"8:00 a 20:00", a:8,  c:20},
+    {d:"Sábado",  t:"9:00 a 21:00", a:9,  c:21}
+  ]
+};
+var CATS = ["Todos","Café en grano","Panadería","Accesorios","Regalos"];
+var PRODUCTS = [  // forma: bag, loaf, cup, tool, box
+  {c:"Café en grano",n:"Etiopía Lote 14",d:"Notas florales y cítricas. Tueste claro, 250 g.",p:9800,f:"bag",k:"#b4532a"},
+  {c:"Café en grano",n:"Colombia Huila",d:"Chocolate y panela. Tueste medio, 250 g.",p:8900,f:"bag",k:"#7d8466"},
+  {c:"Café en grano",n:"Brasil Cerrado",d:"Frutos secos y cacao. Ideal para espresso, 1 kg.",p:28500,f:"bag",k:"#3a2a20"},
+  {c:"Panadería",n:"Pan de masa madre",d:"Fermentación de 24 horas. Se hornea cada mañana.",p:5200,f:"loaf",k:"#c98a4b"},
+  {c:"Panadería",n:"Medialunas de manteca",d:"Docena. Hechas el mismo día.",p:7400,f:"loaf",k:"#d9a45f"},
+  {c:"Panadería",n:"Budín de naranja",d:"Con cáscara confitada y semillas de amapola.",p:4800,f:"loaf",k:"#b97b3d"},
+  {c:"Accesorios",n:"Prensa francesa 600 ml",d:"Vidrio borosilicato y tapa de acero.",p:21900,f:"tool",k:"#5a5348"},
+  {c:"Accesorios",n:"Molinillo manual",d:"Muelas de acero, ajuste regulable.",p:34500,f:"tool",k:"#8c8172"},
+  {c:"Accesorios",n:"Taza de cerámica",d:"Hecha a mano, 220 ml. Tres colores.",p:9600,f:"cup",k:"#b4532a"},
+  {c:"Regalos",n:"Caja de degustación",d:"Tres cafés de 100 g y una guía de preparación.",p:17800,f:"box",k:"#1f1b17"},
+  {c:"Regalos",n:"Suscripción mensual",d:"Un café distinto cada mes, a tu casa.",p:9200,f:"box",k:"#7d8466"},
+  {c:"Regalos",n:"Tarjeta de regalo",d:"Para usar en el local o en la tienda.",p:10000,f:"box",k:"#c98a4b"}
+];
+var OFFERS = [
+  {n:"Pack desayuno",d:"250 g de café a elección y media docena de medialunas.",o:17200,p:13900},
+  {n:"Segundo café al 20%",d:"Llevando dos paquetes de 250 g del mismo origen.",o:19600,p:15700},
+  {n:"Caja de degustación",d:"Incluye una taza de regalo mientras dure el stock.",o:27400,p:21900}
+];
+var GALLERY = [
+  {t:"La barra del local",k:"#b4532a"},{t:"Tostadora en funcionamiento",k:"#3a2a20"},
+  {t:"Pan recién horneado",k:"#c98a4b"},{t:"Rincón de lectura",k:"#7d8466"},
+  {t:"Mostrador de granos",k:"#5a5348"},{t:"Taller de cata",k:"#8c4a2a"}
+];
+
+/* ===== UTILIDADES ===== */
+function $(s,r){return (r||document).querySelector(s)}
+function money(n){return "$" + n.toLocaleString("es-AR")}
+function wa(t){return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t)}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+
+/* Ilustraciones simples (reemplazar por fotos reales en un proyecto) */
+function art(f,k,vb){
+  var bg='<rect width="200" height="200" fill="'+k+'" opacity=".16"/>', s='';
+  if(f==="bag")s='<rect x="58" y="40" width="84" height="124" rx="8" fill="'+k+'"/><rect x="58" y="40" width="84" height="22" rx="6" fill="#1f1b17" opacity=".35"/><rect x="72" y="92" width="56" height="40" fill="#f4efe6"/><rect x="80" y="104" width="40" height="4" fill="'+k+'"/><rect x="80" y="114" width="28" height="3" fill="#6d655a"/>';
+  if(f==="loaf")s='<ellipse cx="100" cy="124" rx="68" ry="34" fill="'+k+'"/><path d="M60 112l22-8M92 106l22-8M124 112l20-6" stroke="#f4efe6" stroke-width="5" stroke-linecap="round" opacity=".7"/><ellipse cx="100" cy="150" rx="68" ry="8" fill="#000" opacity=".1"/>';
+  if(f==="cup")s='<path d="M56 80h82v40a41 41 0 0 1-82 0z" fill="'+k+'"/><path d="M138 90h12a14 14 0 0 1 0 28h-14" fill="none" stroke="'+k+'" stroke-width="8"/><ellipse cx="97" cy="80" rx="41" ry="7" fill="#1f1b17" opacity=".4"/><ellipse cx="97" cy="168" rx="52" ry="6" fill="#000" opacity=".1"/>';
+  if(f==="tool")s='<rect x="72" y="70" width="56" height="94" rx="6" fill="'+k+'"/><rect x="66" y="58" width="68" height="14" rx="4" fill="#1f1b17" opacity=".5"/><rect x="96" y="30" width="8" height="30" fill="#1f1b17" opacity=".6"/><circle cx="100" cy="28" r="8" fill="#1f1b17" opacity=".6"/>';
+  if(f==="box")s='<rect x="44" y="76" width="112" height="84" rx="4" fill="'+k+'"/><rect x="38" y="62" width="124" height="20" rx="3" fill="#1f1b17" opacity=".35"/><rect x="94" y="62" width="12" height="98" fill="#f4efe6" opacity=".7"/>';
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="Ilustración de demostración">'+bg+s+'</svg>';
+}
+
+/* ===== CABECERA, MENÚ Y SCROLL ===== */
+var header=$("header"), nav=$("#nav"), menu=$("#menu");
+menu.onclick=function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
+nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+window.addEventListener("scroll",function(){header.classList.toggle("sc",scrollY>10)},{passive:true});
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"});
+$("#yr").textContent=new Date().getFullYear();
+
+/* Resalta el enlace de la sección visible */
+var links=[].slice.call(document.querySelectorAll("nav a"));
+var secs=links.map(function(a){return $(a.getAttribute("href"))});
+if("IntersectionObserver" in window){
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(function(s){if(s)so.observe(s)});
+}
+
+/* ===== CATÁLOGO: categorías + buscador ===== */
+var cat="Todos", query="";
+var chips=$("#chips"), grid=$("#grid");
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.className="chip";b.textContent=c;
+  b.setAttribute("aria-pressed",c===cat);
+  b.onclick=function(){cat=c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});render()};
+  chips.appendChild(b);
+});
+$("#q").oninput=function(e){query=norm(e.target.value.trim());render()};
+function render(){
+  var list=PRODUCTS.filter(function(p){return (cat==="Todos"||p.c===cat)&&(!query||norm(p.n+" "+p.d+" "+p.c).indexOf(query)>-1)});
+  grid.innerHTML=list.length?"":'<p class="empty">No encontramos productos con esa búsqueda. Probá con otra palabra o escribinos por WhatsApp.</p>';
+  list.forEach(function(p,i){
+    var d=document.createElement("article");d.className="item";d.style.animationDelay=i*50+"ms";
+    d.innerHTML='<div class="pic">'+art(p.f,p.k)+'</div><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="row"><span class="price">'+money(p.p)+'</span><a class="btn sm ghost" target="_blank" rel="noopener" href="'+wa("Hola, quiero consultar por: "+p.n+" ("+money(p.p)+").")+'">Consultar</a></div>';
+    grid.appendChild(d);
+  });
+}
+render();
+
+/* ===== DESTACADOS ===== */
+OFFERS.forEach(function(o,i){
+  var r=document.createElement("div");r.className="offer rv";
+  r.innerHTML='<span class="n">0'+(i+1)+'</span><div><h3>'+o.n+'</h3><p>'+o.d+'</p></div><div><span class="old">'+money(o.o)+'</span><span class="now">'+money(o.p)+'</span></div><a class="btn sm" target="_blank" rel="noopener" href="'+wa("Hola, quiero la oferta: "+o.n+".")+'">Lo quiero</a>';
+  $("#offers").appendChild(r);
+});
+
+/* ===== GALERÍA + VISOR ===== */
+var shapes=["bag","loaf","cup","tool","box","bag"];
+GALLERY.forEach(function(g,i){
+  var b=document.createElement("button");b.setAttribute("aria-label","Ampliar: "+g.t);
+  b.innerHTML=art(shapes[i],g.k).replace('viewBox="0 0 200 200"','viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"')+'<span>'+g.t+'</span>';
+  b.onclick=function(){$("#lbart").innerHTML=art(shapes[i],g.k);$("#lbcap").textContent=g.t+" · imagen de demostración";$("#lb").showModal()};
+  $("#gal").appendChild(b);
+});
+$("#lbx").onclick=function(){$("#lb").close()};
+$("#lb").addEventListener("click",function(e){if(e.target===this)this.close()});
+
+/* ===== HORARIOS (resalta el día y muestra si está abierto) ===== */
+var now=new Date(), day=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+var tb=$("#hours");
+[1,2,3,4,5,6,0].forEach(function(i){
+  var s=CONFIG.horarios[i];
+  tb.insertAdjacentHTML("beforeend",'<tr class="'+(i===day?"today":"")+'"><td>'+s.d+'</td><td>'+s.t+'</td></tr>');
+});
+var cur=CONFIG.horarios[day], open=h>=cur.a&&h<cur.c, st=$("#state");
+st.classList.toggle("open",open);
+st.querySelector("span").textContent=open?"Abierto ahora, hasta las "+cur.c+":00":"Cerrado en este momento";
+
+/* ===== FORMULARIO → WHATSAPP ===== */
+$("#form").onsubmit=function(e){
+  e.preventDefault();
+  var f=e.target;
+  window.open(wa("Hola, soy "+f.n.value+". "+f.m.value),"_blank");
+  f.reset();
+};
+
+/* ===== ANIMACIONES AL HACER SCROLL ===== */
+var rv=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  rv.forEach(function(e,i){e.style.transitionDelay=(i%3)*90+"ms";io.observe(e)});
+}else{rv.forEach(function(e){e.classList.add("in")})}
+</script>
+</body>
+</html>
